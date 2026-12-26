@@ -4,7 +4,7 @@ A Python-first ETL, data-quality auditing, and exploratory SLA analysis pipeline
 
 ## Pipeline & Architecture
 - `scripts/etl_sla_pipeline.py`: Loads raw CSVs, runs unique-key assertions, converts timestamps, aggregates `order_items` to prevent row multiplication, quarantines invalid/missing delivered dates (`8` orders), performs chained left joins, imputes `0.0` only on unmatched financial totals (`item_price_total`, `freight_total`), computes turnaround/SLA metrics, and flags IQR outliers.
-- `scripts/eda_sla_summary.py`: Generates reproducible SLA KPIs, stage comparisons, state/category breach hotspots, outlier impact, and zero-imputation sanity checks into `Data/cleaned/eda_sla_summary.txt`.
+- `scripts/SLA_summary.py`: Generates reproducible SLA KPIs, stage comparisons, state/category breach hotspots, outlier impact, and zero-imputation sanity checks into `Data/cleaned/eda_sla_summary.txt`.
 - `Data/cleaned/master_dataset.csv`: Cleaned master table (`99,433` unique orders; `96,470` delivered / `97.02%`).
 - `Data/quarantine/quarantine_orders.csv`: Isolated records failing delivery-date integrity checks.
 
