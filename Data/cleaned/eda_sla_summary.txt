@@ -1,0 +1,45 @@
+=== SLA BOTTLENECK EDA SUMMARY ===
+Total rows in master_dataset: 99,433
+Unique orders: 99,433
+Quarantined orders: 8
+Quarantine breakdown:
+  - Missing delivery date: 8
+
+--- Order Status Distribution ---
+  - delivered: 96,470 (97.02%)
+  - shipped: 1,107 (1.11%)
+  - canceled: 625 (0.63%)
+  - unavailable: 609 (0.61%)
+  - invoiced: 314 (0.32%)
+  - processing: 301 (0.30%)
+  - created: 5 (0.01%)
+  - approved: 2 (0.00%)
+
+--- Delivered SLA KPIs ---
+Delivered orders: 96,470
+SLA breach rate: 8.11% (7,820)
+processing_time: mean=2.80d | median=1.82d | p90=5.99d | max=125.76d
+delivery_time: mean=9.33d | median=7.10d | p90=18.90d | max=205.19d
+total_time: mean=12.13d | median=9.85d | p90=22.57d | max=208.50d
+delay_vs_estimate_days: mean=-11.18d | median=-11.95d | p90=-1.14d | max=188.98d
+IQR outlier rate (delivered): 5.26% (5,074)
+Total time WITHOUT outliers: mean=10.59d | median=9.34d
+
+--- Top 5 Customer States by SLA Breach Rate (min 500 delivered orders) ---
+customer_state  orders  breach_pct  avg_processing  avg_delivery
+            MA     717       19.67            3.02         17.97
+            CE    1279       15.32            2.86         17.93
+            BA    3256       14.00            2.81         16.04
+            RJ   12350       13.47            2.92         12.00
+            PA     946       12.37            2.98         20.29
+
+--- Top 5 Categories by SLA Breach Rate (min 500 delivered orders) ---
+                    category_en  orders  breach_pct  avg_total_days
+                    electronics    2507        9.85           12.50
+                           baby    2763        9.30           12.32
+               office_furniture    1246        9.23           20.15
+construction_tools_construction     728        9.20           10.40
+                        Unknown    1359        8.98           12.35
+
+--- Zero-Imputation Sanity Check (Delivered orders with 0.0 total value) ---
+Delivered orders with order_total_value == 0: 0
